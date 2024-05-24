@@ -6,9 +6,6 @@
 # update packages in apt package manager
 sudo apt update
 
-# install apt-transport-https ca-certificates curl and gpg packages using apt package manager
-sudo apt-get install -y apt-transport-https ca-certificates curl gpg
-
 #install containerd using the apt package manager
 sudo apt-get install -y containerd
 
@@ -23,6 +20,12 @@ sudo systemctl restart containerd
 ## INSTALL KUBEADM, KUBELET, and KUBECTL
 
 ```bash
+# update packages
+sudo apt update
+
+# install apt-transport-https ca-certificates curl and gpg packages using apt package manager
+sudo apt-get install -y apt-transport-https ca-certificates curl gpg
+
 # create the directory `/etc/apt/keyrings`
 sudo mkdir -p -m 755 /etc/apt/keyrings
 
