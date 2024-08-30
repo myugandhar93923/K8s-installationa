@@ -1,0 +1,4 @@
+# config.yaml
+ci_access:
+  projects:
+    - id: "root/first-k8s-pipeline"

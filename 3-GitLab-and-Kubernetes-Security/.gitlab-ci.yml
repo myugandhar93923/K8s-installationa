@@ -1,0 +1,10 @@
+deploy_job:
+  image:
+    name: bitnami/kubectl:latest
+    entrypoint: ['']
+  tags:
+    - kubernetes
+  script:
+    - kubectl config get-contexts
+    - kubectl config use-context root/first-k8s-pipeline:k8s-agent
+    - kubectl apply -f manifests/
