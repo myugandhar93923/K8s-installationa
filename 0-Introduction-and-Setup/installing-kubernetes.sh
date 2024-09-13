@@ -14,5 +14,5 @@ sudo systemctl restart containerd
 sudo sysctl -w net.ipv4.ip_forward=1
 sudo sed -i '/^#net\.ipv4\.ip_forward=1/s/^#//' /etc/sysctl.conf
 sudo sysctl -p
-sudo wget -P $HOME "https://raw.githubusercontent.com/projectcalico/calico/v3.28.0/manifests/tigera-operator.yaml"
-sudo wget -P $HOME "https://raw.githubusercontent.com/projectcalico/calico/v3.28.0/manifests/custom-resources.yaml"
+sudo wget -P $HOME "https://raw.githubusercontent.com/projectcalico/calico/v3.28.1/manifests/tigera-operator.yaml"
+sudo wget -P $HOME "https://raw.githubusercontent.com/projectcalico/calico/v3.28.1/manifests/custom-resources.yaml"
