@@ -9,9 +9,10 @@ sudo apt-get install -y kubelet=1.30.1-1.1 kubeadm=1.30.1-1.1 kubectl=1.30.1-1.1
 sudo apt-mark hold kubelet kubeadm kubectl
 sudo apt-get install -y containerd
 sudo mkdir -p /etc/containerd
-containerd config default | sudo tee /etc/containerd/config.toml
-sudo systemctl enable containerd
+# containerd config default | sudo tee /etc/containerd/config.toml
+containerd config default | sed 's/SystemdCgroup = false/SystemdCgroup = true/' | sed 's/sandbox_image = "registry.k8s.io\/pause:3.6"/sandbox_image = "registry.k8s.io\/pause:3.9"/' | sudo tee /etc/containerd/config.toml
 sudo systemctl restart containerd
+sudo systemctl enable containerd
 sudo sysctl -w net.ipv4.ip_forward=1
 sudo sed -i '/^#net\.ipv4\.ip_forward=1/s/^#//' /etc/sysctl.conf
 sudo sysctl -p
