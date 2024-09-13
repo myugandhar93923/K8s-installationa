@@ -10,6 +10,7 @@ sudo apt-mark hold kubelet kubeadm kubectl
 sudo apt-get install -y containerd
 sudo mkdir -p /etc/containerd
 containerd config default | sudo tee /etc/containerd/config.toml
+sudo systemctl enable containerd
 sudo systemctl restart containerd
 sudo sysctl -w net.ipv4.ip_forward=1
 sudo sed -i '/^#net\.ipv4\.ip_forward=1/s/^#//' /etc/sysctl.conf
