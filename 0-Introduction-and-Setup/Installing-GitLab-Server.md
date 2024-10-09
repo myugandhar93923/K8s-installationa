@@ -38,7 +38,6 @@ newgrp docker
 Create a file in your home directory named `docker-compose.yml` and paste the following configuration:
 > IMPORTANT: Make sure to replace the "PUBLIC_IP_ADDRESS_OF_YOUR_INSTANCE_GOES_HERE" with the public IP of your cloud instance
 ```yaml
-version: '3'
 services:
   gitlab:
     image: 'gitlab/gitlab-ce:16.11.2-ce.0'
