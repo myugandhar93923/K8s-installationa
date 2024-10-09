@@ -27,6 +27,8 @@ chmod +x get-docker.sh
 ./get-docker.sh
 
 sudo usermod -aG docker $USER
+
+newgrp docker
 ```
 
 ## INSTALLING GITLAB SERVER USING DOCKER COMPOSE
