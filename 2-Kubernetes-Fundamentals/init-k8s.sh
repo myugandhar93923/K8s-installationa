@@ -8,8 +8,4 @@ sudo mkdir -p $HOME/.kube
 sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
 sudo chown $(id -u):$(id -g) $HOME/.kube/config
 
-# Create alias for kubectl command
-echo "alias k=kubectl" >> $HOME/.bashrc
-source $HOME/.bashrc
-
-echo "Kubernetes initialization complete! Use 'k' as an alias for kubectl."
+echo "Kubernetes initialization complete!"

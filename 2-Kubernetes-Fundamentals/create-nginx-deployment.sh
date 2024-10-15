@@ -30,7 +30,7 @@ EOF
 
 echo "deployment.yaml created successfully."
 
-# Apply the deployment using kubectl (alias 'k')
-k create -f ~/deployment.yaml
-k get deploy
-k get po
+# Apply the deployment using kubectl
+kubectl create -f ~/deployment.yaml
+kubectl get deploy
+kubectl get po
