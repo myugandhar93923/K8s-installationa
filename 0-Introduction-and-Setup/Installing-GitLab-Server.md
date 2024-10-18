@@ -27,6 +27,8 @@ chmod +x get-docker.sh
 ./get-docker.sh
 
 sudo usermod -aG docker $USER
+
+newgrp docker
 ```
 
 ## INSTALLING GITLAB SERVER USING DOCKER COMPOSE
@@ -36,10 +38,9 @@ sudo usermod -aG docker $USER
 Create a file in your home directory named `docker-compose.yml` and paste the following configuration:
 > IMPORTANT: Make sure to replace the "PUBLIC_IP_ADDRESS_OF_YOUR_INSTANCE_GOES_HERE" with the public IP of your cloud instance
 ```yaml
-version: '3'
 services:
   gitlab:
-    image: 'gitlab/gitlab-ce:16.11.2-ce.0'
+    image: 'gitlab/gitlab-ce:17.2.8-ce.0'
     restart: always
     environment:
       GITLAB_OMNIBUS_CONFIG: |
@@ -53,6 +54,8 @@ services:
       - '/srv/gitlab/logs:/var/log/gitlab'
       - '/srv/gitlab/data:/var/opt/gitlab'
 ```
+
+Note: By the time you do this, 17.2.8-ce.0 may not be the latest version. You can still use it, or you can check out [this link](https://gitlab.com/gitlab-org/gitlab-foss/-/tags) for the latest versions, and you can update the `image: 'gitlab/gitlab-ce:17.2.8-ce.0' line to reflect a different version.  
 
 Start the GitLab container with these configurations by running the command `docker compose up -d` from your cloud instance terminal.
 ```bash
