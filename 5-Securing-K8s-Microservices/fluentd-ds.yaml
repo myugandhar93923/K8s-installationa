@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: fluentd
+  namespace: logging
+spec:
+  selector:
+    matchLabels:
+      name: fluentd
+  template:
+    metadata:
+      labels:
+        name: fluentd
+    spec:
+      containers:
+        - name: fluentd
+          image: fluent/fluentd:v1.14
+          env:
+            - name: FLUENTD_CONF
+              value: fluent.conf
+          volumeMounts:
+            - name: config-volume
+              mountPath: /fluentd/etc
+            - name: log-storage
+              mountPath: /mnt/log
+      volumes:
+        - name: config-volume
+          configMap:
+            name: fluentd-config
+        - name: log-storage
+          persistentVolumeClaim:
+            claimName: fluentd-pvc
