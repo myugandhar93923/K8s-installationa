@@ -1,5 +1,7 @@
 # Container Security with Kubernetes & GitLab CI/CD
 
+![Container Security Course Title Slide](img/00-SLIDES-Container-Security-with-Kubernetes-and-Gitlab_HELLO-AND-WELCOME_05092024.png)
+
 ## SECTION 0: Introduction and Setup
 
 - LESSON 0: [Hello and Welcome](Hello-and-Welcome.md)

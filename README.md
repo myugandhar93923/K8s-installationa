@@ -13,3 +13,4 @@ This course includes many tutorials and walkthroughs, where you are encouraged t
 
 ## COURSE OUTLINE
 - [SECTION 0: Introduction and Installation](0-Introduction-and-Setup/README.md)
+- [SECTION 1: Container Security Overview](1-Container-Security-Overview/common-security/README.md)
