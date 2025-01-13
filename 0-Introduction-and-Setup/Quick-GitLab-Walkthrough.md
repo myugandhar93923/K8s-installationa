@@ -1,5 +1,7 @@
 # Quick GitLab Walkthrough
 
+![Quick GitLab Walkthrough Title Slide](img/02-SLIDES-Container-Security-with-Kubernetes-and-Gitlab_QUICK-GITLAB-WALKTHROUGH-05102024.001.png)
+
 ## PIPELINES
 - [CI/CD Pipelines](https://docs.gitlab.com/ee/ci/pipelines/)
 

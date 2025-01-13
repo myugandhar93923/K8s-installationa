@@ -1,6 +1,8 @@
 Hello and Welcome to this course
 # Container Security with Kubernetes & GitLab
 
+![Hello and Welcome Slide](img/00-SLIDES-Container-Security-with-Kubernetes-and-Gitlab_HELLO-AND-WELCOME_05092024.png)
+
 ## What this course will teach you
 - Security first implementation of CI/CD pipeline with a simple app
 - Build containers securely

@@ -1,5 +1,7 @@
 # Container Security with Kubernetes & GitLab
 
+![Course Requirements Slide](img/01-SLIDES-Container-Security-with-Kubernetes-and-Gitlab_COURSE-REQUIREMENTS_05092024.001.png)
+
 ### Who Are You?
 - **Administrator or Engineer:** You've had at least a year experience building or troubleshooting systems using various tools.
 - **Experience with Git:** You know how to clone a repo, fork a repo, create a new branch, commit and push changes, etc.
