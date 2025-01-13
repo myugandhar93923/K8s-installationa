@@ -10,3 +10,6 @@ You will be provided with applications to use for deployments, so you do not nee
 In this course, we'll be using the self-managed version of GitLab, as well as bootstrapping a Kubernetes cluster using Kubeadm.
 
 This course includes many tutorials and walkthroughs, where you are encouraged to follow along and get hands-on experience with implementing these container security best practices.
+
+## COURSE OUTLINE
+- [SECTION 0: Introduction and Installation](0-Introduction-and-Setup/README.md)
