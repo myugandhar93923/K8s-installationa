@@ -2,9 +2,9 @@
 
 ## SECTION 0: Introduction and Setup
 
-- LESSON 1: 
-- LESSON 2:
-- LESSON 3:
-- LESSON 4:
-- LESSON 5:
-- LESSON 6:
+- LESSON 0: [Hello and Welcome](Hello-and-Welcome.md)
+- LESSON 1: [Course Requirements](Course-requirements.md)
+- LESSON 2: [Quick GitLab Walkthrough](Quick-GitLab-Walkthrough.md)
+- LESSON 3: [Installing a Self-Managed GitLab Server](Installing-GitLab-Server.md)
+- LESSON 4: Quick Kubernetes Walkthrough
+- LESSON 5: [Installing Kubernetes](Installing-Kubernetes.md)

@@ -1,4 +1,5 @@
 # CONTAINER SECURITY WITH KUBERNETES & GITLAB CI/CD
+![Container Security Course Banner](0-Introduction-and-Setup/img/00-SLIDES-Container-Security-with-Kubernetes-and-Gitlab_HELLO-AND-WELCOME_05092024.png)
 
 This course is designed to help you build containers, check for vulnerabilities and deploy to a Kubernetes cluster, all using GitLab CI/CD. 
 

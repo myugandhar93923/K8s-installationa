@@ -1,5 +1,9 @@
 # INSTALLING KUBERNETES
 
+You can use the scripts, in order, or you can use the below written instructions for a more human-readable and verbose script:
+1. [Initialize The Kubernetes Cluster](initializing-k8s-cluster.sh)
+2. [Installing Kubernetes](installing-kubernetes.sh)
+
 ## INSTALL CONTAINERD
 
 ```bash
