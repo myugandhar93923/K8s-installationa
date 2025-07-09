@@ -31,15 +31,17 @@ kubectl get clusterrolebindings -o yaml | grep -a5 "kubeadm:cluster-admins"
 
 kubectl get clusterrolebindings kubeadm:cluster-admins -o yaml
 
+
+
 ```
 
-Resources:
 
 - https://kubernetes.io/docs/reference/access-authn-authz/rbac/
 - [hardening guide](https://kubernetes.io/docs/concepts/security/hardening-guide/authentication-mechanisms/)
 
 
 ```bash
+
 # generate a new certificate for the user.
 # Generate Private Key and Certificate Signing Request (CSR)
 openssl genrsa -out chad.key 2048
@@ -133,9 +135,9 @@ This will output the name of the user configured in your kubeconfig.
 
 - To see what permissions (roles) are assigned to you, use the following command:
     
-```bash
-kubectl auth can-i --list
-```
+    ```bash
+    kubectl auth can-i --list
+    ```
     
     This command lists all the API verbs and resources you are allowed to access with your current credentials.
 
@@ -143,38 +145,41 @@ kubectl auth can-i --list
 
 - If you need to see which specific `Role` or `ClusterRole` is bound to your user, you can inspect `RoleBinding` and `ClusterRoleBinding` resources:
     
-```bash
-kubectl get rolebindings --all-namespaces -o yaml | grep -A 10 -B 10 "<username>"
-kubectl get clusterrolebindings -o yaml | grep -A 10 -B 10 "<username>"
-```
+    ```bash
+    kubectl get rolebindings --all-namespaces -o yaml | grep -A 10 -B 10 "<username>"
+    kubectl get clusterrolebindings -o yaml | grep -A 10 -B 10 "<username>"
+    ```
     
-> Replace `<username>` with the name of the user from step 1.
+    Replace `<username>` with the name of the user from step 1.
     
 - Alternatively, filter based on your user directly:
     
-```bash
-kubectl get rolebindings,clusterrolebindings --all-namespaces -o wide | grep <username>
-```
+    ```bash
+    kubectl get rolebindings,clusterrolebindings --all-namespaces -o wide | grep <username>
+    ```
     
 
 ### 4. **Test Specific Permissions**
 
 - To test if you can perform a specific action on a resource, use:
     
-```bash
-kubectl auth can-i <verb> <resource>
-```
+    ```bash
+    kubectl auth can-i <verb> <resource>
+    ```
     
     For example:
     
-```bash
-kubectl auth can-i create pods
-```
+    ```bash
+    kubectl auth can-i create pods
+    ```
+    
+
+These commands will give you a clear understanding of your user identity and associated permissions within the Kubernetes cluster. Let me know if you need help interpreting the output!
 
 
 ---
 
-System hardening for a Kubernetes cluster involves securing its components and environment to minimize vulnerabilities and reduce the attack surface.
+System hardening for a Kubernetes cluster involves securing its components and environment to minimize vulnerabilities and reduce the attack surface. Here’s a comprehensive guide to hardening your Kubernetes cluster.
 
 ### **1. Kubernetes Configuration Hardening**
 
