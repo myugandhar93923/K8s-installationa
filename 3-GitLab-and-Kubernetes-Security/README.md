@@ -1,6 +1,6 @@
 # Container Security with Kubernetes & GitLab CI/CD
 
-## SECTION 0: Introduction and Setup
+## SECTION 3: GitLab and Kubernetes Security
 
 - LESSON 1: [Give GitLab a Hostname](Give-GitLab-a-Hostname.md)
 - LESSON 2: [Installing GitLab Runner](Installing-GitLab-Runner.md)
