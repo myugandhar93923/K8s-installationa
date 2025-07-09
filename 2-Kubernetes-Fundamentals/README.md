@@ -7,4 +7,4 @@
 - LESSON 0: [Orchestrating Containers on Kubernetes](Orchestrating-containers.md)
 - LESSON 1: [Kubernetes Control Plane and Worker Nodes](Kubernetes-cp-and-worker.md)
 - LESSON 2: [Kubernetes Security Concepts](Kubernetes-security-concepts.md)
-- LESSON 3: [Node and Pod Security]
+- LESSON 3: [Node and Pod Security](Node-and-pod-security.md)
