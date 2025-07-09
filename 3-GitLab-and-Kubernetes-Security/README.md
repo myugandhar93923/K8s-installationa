@@ -2,9 +2,7 @@
 
 ## SECTION 0: Introduction and Setup
 
-- LESSON 1: 
-- LESSON 2:
-- LESSON 3:
-- LESSON 4:
-- LESSON 5:
-- LESSON 6:
+- LESSON 1: [Give GitLab a Hostname](Give-GitLab-a-Hostname.md)
+- LESSON 2: [Installing GitLab Runner](Installing-GitLab-Runner.md)
+- LESSON 3: [Using GitLab CI/CD Pipelines for Kubernetes](Using-GitLab-CICD-Pipelines.md)
+- LESSON 4: [Container Registry in GitLab](Container-Registry-in-GitLab.md)
