@@ -4,7 +4,9 @@
 
 In this lesson, we'll install a self-hosted GitLab server, according to [these docs](https://docs.gitlab.com/ee/install/docker.html#install-gitlab-using-docker-compose)
 
-We will install GitLab server `v16.11.2`.
+> Go back to course video: https://community.kubeskills.com/c/container-security-course-videos/sections/497062/lessons/1855265
+
+We will install the latest [GitLab server image](https://hub.docker.com/r/gitlab/gitlab-ce/tags)
 
 You can choose to either follow the below (along with the video), or you can use the install guide above.
 
