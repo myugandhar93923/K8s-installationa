@@ -13,7 +13,7 @@ You can choose to either follow the below (along with the video), or you can use
 
 ## PREREQUISITES
 
-You will need a compute instance with at least 2 CPU and 4GB of RAM. 
+You will need a compute instance with at least 2 CPU and 4GB of RAM. [Create Linode Script](Linode-create.md)
 
 This compute instance will need `docker` and `docker compose` installed as well. Once you've connected to your cloud instance via SSH, please proceed.
 
