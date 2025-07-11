@@ -27,6 +27,7 @@ dig mygitlabserver999.sytes.net
 ```
 
 > NOTE: This doc is written for those who already have gitlab installed, and those who are installing it fresh
+
 > If you are installing fresh, skip down to "add SSL/TLS" section
 
 ## Renew Certificate
