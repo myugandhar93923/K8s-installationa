@@ -2,9 +2,11 @@
 
 ![Installing GitLab Server Title slide](img/03-SLIDES-Container-Security-with-Kubernetes-and-Gitlab_INSTALLING-GITLAB-SERVER-05102024.001.png)
 
-In this lesson, we'll install a self-hosted GitLab server, according to [these docs](https://docs.gitlab.com/ee/install/docker.html#install-gitlab-using-docker-compose)
-
 > Go back to course video: https://community.kubeskills.com/c/container-security-course-videos/sections/497062/lessons/1855265
+
+---
+
+In this lesson, we'll install a self-hosted GitLab server, according to [these docs](https://docs.gitlab.com/ee/install/docker.html#install-gitlab-using-docker-compose)
 
 We will install the latest [GitLab server image](https://hub.docker.com/r/gitlab/gitlab-ce/tags)
 
