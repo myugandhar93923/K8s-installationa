@@ -1,5 +1,14 @@
 # GIVE GITLAB A HOSTNAME
 
+## Pre-requisite
+
+- [Install Docker](../0-Introduction-and-Setup/Installing-GitLab-Server.md)
+
+- Cloud Server with 2 vCPU / 4 MB RAM, Ubuntu 22.04
+
+
+## Get a FREE domain name
+
 - [NO-IP](https://www.noip.com)
 
 - In the “IPv4 Address” field, enter your instance public IP address.
@@ -17,13 +26,19 @@ nslookup mygitlabserver999.sytes.net
 dig mygitlabserver999.sytes.net
 ```
 
+> NOTE: This doc is written for those who already have gitlab installed, and those who are installing it fresh
+> If you are installing fresh, skip down to "add SSL/TLS" section
 
 ## Renew Certificate
 
 ```bash
-# to free up port 80
+# If you have any docker containers running, free up port 80
 docker compose stop gitlab
 
+# generate certs
+# `certonly` Tells Certbot to only generate the certificate, without trying to install it
+# `--standalone` runs a temporary web server on port 80 to complete the HTTP-01 challenge (used to validate domain ownership).
+# `-d` for domain used to issue the cert
 sudo certbot certonly --standalone -d mygitlabserver999.sytes.net -d gitlabregistry999.sytes.net
 
 # Saving debug log to /var/log/letsencrypt/letsencrypt.log
@@ -106,11 +121,71 @@ sudo chmod 644 /etc/letsencrypt/live/mygitlabserver.ddns.net/privkey.pem
 
 # Ensure that the /etc/letsencrypt/archive/ and /etc/letsencrypt/live/ directories are readable:
 sudo chmod 755 /etc/letsencrypt/live/
-
-
 ```
 
-- update the docker-compose.yaml
+## Script to automate the copy and paste from archive to live
+
+```bash
+#!/bin/bash
+
+# break-certbot-symlinks.sh
+set -euo pipefail
+
+# Replace with your domain
+DOMAIN="mygitlabserver999.sytes.net"
+
+LIVE_DIR="/etc/letsencrypt/live/$DOMAIN"
+ARCHIVE_DIR="/etc/letsencrypt/archive/$DOMAIN"
+
+echo "Processing certificate for: $DOMAIN"
+
+# Detect the latest version number (e.g., 1, 2, 3...)
+latest_ver=$(ls "$ARCHIVE_DIR/fullchain"*.pem 2>/dev/null | sed -E 's/.*fullchain([0-9]+)\.pem/\1/' | sort -n | tail -1)
+
+if [ -z "$latest_ver" ]; then
+    echo "Could not find fullchain*.pem in $ARCHIVE_DIR"
+    exit 1
+fi
+
+echo "Latest version: $latest_ver"
+
+# Map archive -> live names
+declare -A FILE_MAP=(
+    ["fullchain${latest_ver}.pem"]="fullchain.pem"
+    ["privkey${latest_ver}.pem"]="privkey.pem"
+)
+
+for archive_file in "${!FILE_MAP[@]}"; do
+    live_file="$LIVE_DIR/${FILE_MAP[$archive_file]}"
+    full_archive_path="$ARCHIVE_DIR/$archive_file"
+
+    if [ -L "$live_file" ]; then
+        echo "Removing symlink: $live_file"
+        rm -f "$live_file"
+    fi
+
+    if [ -f "$full_archive_path" ]; then
+        echo "Copying $full_archive_path to $live_file"
+        cp "$full_archive_path" "$live_file"
+    else
+        echo "Error: $full_archive_path not found"
+        exit 1
+    fi
+done
+
+echo "Done. Replaced symlinks with actual certificate files."
+```
+
+## run the script
+
+```bash
+chmod +x break-certbot-symlinks.sh
+
+sudo ./break-certbot-symlinks.sh
+```
+
+
+## Update the docker-compose.yaml
 ```yaml
 # docker-compose.yaml
 services:
@@ -136,6 +211,10 @@ services:
 ```
 
 
+
+
+## Start or restart docker container
+
 ```bash
 
 docker compose restart gitlab
@@ -143,15 +222,30 @@ docker compose restart gitlab
 # stops container but keeps all associated resources intact
 docker compose stop gitlab
 
+# start again
 docker compose start gitlab
 
 # stops and removes containers, networks, and optionally volumes, effectively cleaning up the environment
 docker compose down
 
+# start up based on compose
 docker compose up -d
 
+
+# access gitlab root password
+docker exec root-gitlab-1 cat /etc/gitlab/initial_root_password
+
+
+# in a browser, go to http://<your-gitlab-server-dns-name>
+
+
+
+
+###################################
+######   OPTIONAL    ##############
+###################################
 # get a shell to the contianer
-docker exec -it civo-gitlab-1 bash
+docker exec -it root-gitlab-1 bash
 
 # cat out the gitlab.rb file to see if the certificates are mounted
 cat /etc/gitlab/gitlab.rb | grep ssl_certificate
@@ -160,7 +254,7 @@ cat /etc/gitlab/gitlab.rb | grep ssl_certificate
 nginx['ssl_certificate'] = "/etc/letsencrypt/live/mygitlabserver999.sytes.net/fullchain.pem"
 nginx['ssl_certificate_key'] = "/etc/letsencrypt/live/mygitlabserver999.sytes.net/privkey.pem"
 
-docker exec -it civo-gitlab-1 update-permissions
+docker exec -it root-gitlab-1 update-permissions
 
-docker restart civo-gitlab-1
+docker restart root-gitlab-1
 ```
