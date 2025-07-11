@@ -1,7 +1,6 @@
 # INSTALLING GITLAB SERVER
 
 ![Installing GitLab Server Title slide](img/03-SLIDES-Container-Security-with-Kubernetes-and-Gitlab_INSTALLING-GITLAB-SERVER-05102024.001.png)
-
 > Go back to course video: https://community.kubeskills.com/c/container-security-course-videos/sections/497062/lessons/1855265
 
 ---
