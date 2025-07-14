@@ -59,9 +59,6 @@ k create ns gitlab-runner
 ## Install runner via helm
 
 ```bash
-
-
-
 ################### EXAMPLE RUNNER REGISTER ######################
 gitlab-runner register  
   --url http://212.2.240.37  
@@ -75,21 +72,12 @@ gitlab-runner register
 # install helm chart
 helm install -n gitlab-runner gitlab-runner gitlab/gitlab-runner \
 --set gitlabUrl=https://mygitlabserver999.sytes.net \
---set runnerRegistrationToken=glrt-S-7bBSQdj3Pn6JBDFkgh \
+--set runnerToken=glrt-S-7bBSQdj3Pn6JBDFkgh \
 --set runners.privileged=true \
 --set rbac.create=true \
 --set serviceAccount.create=true
 
 # Sets the runners.privileged value to true, which is necessary if the Runner needs to run Docker-in-Docker (DinD) jobs or other jobs that require privileged access.
-
-# OPTIONAL: add additional values to the helm chart after helm install
-helm upgrade -n gitlab-runner gitlab-runner gitlab/gitlab-runner \
---set serviceAccount.create=true \
---set gitlabUrl=https://mygitlabserver999.sytes.net \
---set runnerRegistrationToken=glrt-S-7bBSQdj3Pn6JBDFkgh \
---set runners.privileged=true \
---set rbac.create=true \
--f values.yaml
 
 # verify install
 k -n gitlab-runner get po -o wide
@@ -97,15 +85,10 @@ k -n gitlab-runner get po -o wide
 # check runner pod logs
 k -n gitlab-runner logs <pod-name>
 
-
-
-###################################
-
-# OPTIONAL - if using the above values.yaml 
-helm install --namespace gitlab-runner gitlab-runner -f values.yaml gitlab/gitlab-runner
-
 ```
 
+
+---
 
 
 ## uninstall the runner
@@ -117,8 +100,11 @@ k delete ns gitlab-runner
 ```
 
 
+---
 
 ---
+
+## THE BELOW IS OPTIONAL OR ALTERNATIVE METHODS
 
 
 ## Installing Docker Runner
@@ -142,9 +128,6 @@ docker run -d --name gitlab-runner --restart always \
 - [Installing the docker container to register a new runner](https://docs.gitlab.com/runner/register/index.html)
 
 ```bash
-
-
-
 # OPTION 1: non interactive - set token
 export RUNNER_TOKEN="glrt-xDX3EyMswGHT8JkeUVn5"
 export GITLAB_URL="http://212.2.240.37/"
@@ -200,8 +183,11 @@ runners:
       cpu: "1"
 
 
+```
+
+```bash
+# if using the above values.yaml 
+helm install --namespace gitlab-runner gitlab-runner -f values.yaml gitlab/gitlab-runner
+
 helm upgrade --namespace gitlab-runner -f values.yaml gitlab-runner gitlab/gitlab-runner
-
-
-
 ```
