@@ -12,13 +12,24 @@
 - RUNNERS SHOULD BE EPHEMERAL
 - **DOCKER**: Runs jobs inside Docker containers. This allows for isolated environments where each job can run in a clean state, using different Docker images.
 - **KUBERNETES**: Runs jobs inside a Kubernetes pod. We can run many jobs in parallel, and it simulates testing in our Kubernetes cluster.
-- 
+ 
+## Install Helm:
+```bash
+# Install helm pre-requisite on Linux
 
+wget https://get.helm.sh/helm-v3.15.3-linux-amd64.tar.gz
+
+tar -xvf helm-v3.15.3-linux-amd64.tar.gz
+
+sudo mv linux-amd64/helm /usr/local/bin/helm
+
+```
 
 ## Installing Kubernetes Runner
 
 - FIRST get a token from gitlab UI
 - [helm values file for gitlab helm chart](https://gitlab.com/gitlab-org/charts/gitlab-runner/blob/main/values.yaml)
+
 
 create `values.yaml` file for helm:
 ```yaml
@@ -50,14 +61,7 @@ helm upgrade --namespace gitlab-runner -f values.yaml gitlab-runner gitlab/gitla
 
 ```
 
-Install helm pre-requisite on Linux:
-```bash
-wget https://get.helm.sh/helm-v3.15.3-linux-amd64.tar.gz
 
-tar -xvf helm-v3.15.3-linux-amd64.tar.gz
-
-sudo mv linux-amd64/helm /usr/local/bin/helm
-```
 
 Install GitLab Runner via Helm:
 ```bash
