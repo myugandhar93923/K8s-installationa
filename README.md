@@ -19,3 +19,6 @@ This course includes many tutorials and walkthroughs, where you are encouraged t
 - [SECTION 4: Secure Container Images](4-Secure-Container-Images/README.md)
 - [SECTION 5: Securing Kubernetes Microservices](5-Securing-K8s-Microservices/README.md)
 - [SECTION 6: Monitoring and Logging for Security](6-Monitoring-and-Logging-for-Security/README.md)
+- [SECTION 7: Compliance and Governance](7-Compliance-and-Governance/README.md)
+- [SECTION 8: Supply Chain Security](8-Supply-Chain-Security/README.md)
+- [SECTION 9: Conclusion](9-Conclusion/README.md)
