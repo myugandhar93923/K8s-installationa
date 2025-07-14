@@ -14,3 +14,8 @@ This course includes many tutorials and walkthroughs, where you are encouraged t
 ## COURSE OUTLINE
 - [SECTION 0: Introduction and Installation](0-Introduction-and-Setup/README.md)
 - [SECTION 1: Container Security Overview](1-Container-Security-Overview/README.md)
+- [SECTION 2: Kubernetes Fundamentals](2-Kubernetes-Fundamentals/README.md)
+- [SECTION 3: GitLab and Kubernetes Security](3-GitLab-and-Kubernetes-Security/README.md)
+- [SECTION 4: Secure Container Images](4-Secure-Container-Images/README.md)
+- [SECTION 5: Securing Kubernetes Microservices](5-Securing-K8s-Microservices/README.md)
+- [SECTION 6: Monitoring and Logging for Security](6-Monitoring-and-Logging-for-Security/README.md)
