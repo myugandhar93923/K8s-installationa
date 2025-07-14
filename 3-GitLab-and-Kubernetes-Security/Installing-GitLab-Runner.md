@@ -12,6 +12,15 @@
 - RUNNERS SHOULD BE EPHEMERAL
 - **DOCKER**: Runs jobs inside Docker containers. This allows for isolated environments where each job can run in a clean state, using different Docker images.
 - **KUBERNETES**: Runs jobs inside a Kubernetes pod. We can run many jobs in parallel, and it simulates testing in our Kubernetes cluster.
+
+## Get Token from GitLab UI
+
+In the lower left ADMIN 
+
+**CI/CD > Runners > New Instance Runner**
+
+TAG: `kubernetes`
+
  
 ## Install Helm:
 ```bash
@@ -25,54 +34,33 @@ sudo mv linux-amd64/helm /usr/local/bin/helm
 
 ```
 
-## Installing Kubernetes Runner
 
-- FIRST get a token from gitlab UI
-- [helm values file for gitlab helm chart](https://gitlab.com/gitlab-org/charts/gitlab-runner/blob/main/values.yaml)
+## add the gitlab helm chart
 
-
-create `values.yaml` file for helm:
-```yaml
-# values.yaml
-
-gitlabUrl: "http://212.2.240.37/"
-
-runnerToken: "your-registration-token-here"
-
-rbac:
-  create: true
-  clusterWideAccess: false
-  serviceAccountName: "gitlab-runner"
-
-
-runners:
-  resources:
-    requests:
-      memory: "512Mi"
-      cpu: "0.5"
-    limits:
-      memory: "1Gi"
-      cpu: "1"
-
-
-helm upgrade --namespace gitlab-runner -f values.yaml gitlab-runner gitlab/gitlab-runner
-
-
-
-```
-
-
-
-Install GitLab Runner via Helm:
 ```bash
 # add helm repo
 helm repo add gitlab https://charts.gitlab.io
 
 # update repos
 helm repo update
+```
 
+
+## create `gitlab-runner` namesapce
+
+```bash
 # create ns
 k create ns gitlab-runner
+
+```
+
+
+
+## Install runner via helm
+
+```bash
+
+
 
 ################### EXAMPLE RUNNER REGISTER ######################
 gitlab-runner register  
@@ -117,6 +105,8 @@ k -n gitlab-runner logs <pod-name>
 helm install --namespace gitlab-runner gitlab-runner -f values.yaml gitlab/gitlab-runner
 
 ```
+
+
 
 ## uninstall the runner
 
@@ -174,5 +164,44 @@ docker run --rm -it -v /srv/gitlab-runner/config:/etc/gitlab-runner gitlab/gitla
 
 # OPTION 2: Actually register the runner with the register command
 docker exec -it gitlab-runner gitlab-runner register
+
+```
+
+---
+
+## **[OPTIONAL]** create `values.yaml` file to use with `helm install`
+
+
+
+- [helm values file for gitlab helm chart](https://gitlab.com/gitlab-org/charts/gitlab-runner/blob/main/values.yaml)
+
+
+create `values.yaml` file for helm:
+```yaml
+# values.yaml
+
+gitlabUrl: "http://212.2.240.37/"
+
+runnerToken: "your-registration-token-here"
+
+rbac:
+  create: true
+  clusterWideAccess: false
+  serviceAccountName: "gitlab-runner"
+
+
+runners:
+  resources:
+    requests:
+      memory: "512Mi"
+      cpu: "0.5"
+    limits:
+      memory: "1Gi"
+      cpu: "1"
+
+
+helm upgrade --namespace gitlab-runner -f values.yaml gitlab-runner gitlab/gitlab-runner
+
+
 
 ```
